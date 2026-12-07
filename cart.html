@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <title>سلة التسوق | غاليا</title>
+  <meta name="description" content="سلة التسوق في متجر غاليا — راجع طلبك، أضف كوبون الخصم، وأكمل الطلب.">
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4e6547">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Markazi+Text:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart">
+  <div id="site-header"></div>
+  <main id="main">
+    <section class="page-hero page-hero--slim">
+      <img class="page-hero__branch" src="assets/img/branch-tr.webp" alt="" width="300" height="329" aria-hidden="true">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><span>سلة التسوق</span></nav>
+        <h1>سلة التسوق</h1>
+        <p id="cart-count-line"></p>
+      </div>
+    </section>
+
+    <div class="wrap cartp">
+      <section class="cartp__lines" id="cart-lines" aria-label="منتجات السلة"></section>
+      <aside class="cartp__sum" id="cart-sum" aria-label="ملخص الطلب"></aside>
+    </div>
+
+    <!-- Suggestions: random products -->
+    <section class="block suggest">
+      <div class="wrap">
+        <div class="bhead">
+          <div><h2>مناسب لسلتك</h2><p>اختيارات من غاليا قد تعجبك.</p></div>
+          <div class="bhead__tools"><a class="link-arrow" href="shop.html">كل المنتجات</a><div data-nav="suggest"></div></div>
+        </div>
+        <div id="suggest"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/products.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

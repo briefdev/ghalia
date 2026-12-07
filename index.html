@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>غاليا | قهوة سعودية مختارة بعناية</title>
+  <meta name="description" content="غاليا متجر إلكتروني متخصص في أجود أنواع البن والقهوة: البن الهرري والخولاني، القهوة التركية، وقهوة اللوز الحجازية. الشحن لجميع مناطق المملكة.">
+  <meta property="og:title" content="غاليا | القهوة أحلى بوجودك">
+  <meta property="og:description" content="قهوة سعودية مختارة بعناية، تجمع بين الأصالة والجودة والذوق الرفيع.">
+  <meta property="og:image" content="assets/img/hero-pouch.webp">
+  <meta property="og:locale" content="ar_SA">
+  <meta name="theme-color" content="#4e6547">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Markazi+Text:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero-pouch.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- Hero banner (contained) -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero__panel">
+          <img class="hero__bg-branch" src="assets/img/branch-bl.webp" alt="" width="460" height="425" aria-hidden="true">
+          <div class="hero__text">
+            <span class="hero__latin latin">every cup tells a story</span>
+            <h1>القهوة أحلى <em>بوجودك</em></h1>
+            <p class="hero__lead">أجود أنواع البن والقهوة السعودية، نختار محاصيلها بعناية لتصلك بجودة تستحق ثقتك. الشحن لجميع مناطق المملكة.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="shop.html">تسوّق الآن</a>
+              <a class="link-arrow" href="#best">الأكثر طلباً <svg class="i-fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a>
+            </div>
+          </div>
+          <div class="hero__media">
+            <div class="hero__arch"><img src="assets/img/hero-pouch.webp" alt="كيس قهوة غاليا العربية السعودية بجانب دلّة وفنجان قهوة" width="1080" height="1440" fetchpriority="high"></div>
+            <img class="hero__branch" src="assets/img/branch-tr.webp" alt="" width="821" height="900" aria-hidden="true">
+            <div class="hero__stamp" aria-hidden="true"><span>قهوة عربية سعودية</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by type -->
+    <section class="block">
+      <div class="wrap">
+        <div class="bhead">
+          <div><h2>تسوّق حسب النوع</h2><p>النقاط توضّح قوة النكهة، كما على كيس غاليا.</p></div>
+          <div class="bhead__tools"><a class="link-arrow" href="shop.html">كل المنتجات <svg class="i-fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a></div>
+        </div>
+        <div class="cats__track" id="cats"></div>
+      </div>
+    </section>
+
+    <!-- Best sellers -->
+    <section class="block" id="best" style="padding-block-start:0">
+      <div class="wrap">
+        <div class="intro on-dark">
+          <img class="intro__branch" src="assets/img/branch-tr.webp" alt="" width="330" height="362" aria-hidden="true" loading="lazy">
+          <div>
+            <span class="eyebrow">اختيار عملائنا</span>
+            <h2>الأكثر طلباً</h2>
+            <p>القهوات اللي يرجع لها عملاؤنا كل مرة. اختر الوزن وأضف للسلة مباشرة.</p>
+            <span class="intro__legend"><span>قوة النكهة</span><span class="dots dots--light"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span>خفيفة</span><span class="dots dots--light"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span>قوية</span></span>
+          </div>
+          <div data-nav="best"></div>
+        </div>
+        <div data-slot="best"></div>
+      </div>
+    </section>
+
+    <!-- Saudi coffee rail -->
+    <section class="block" style="padding-block-start:0">
+      <div class="wrap">
+        <div class="bhead">
+          <div><h2>القهوة السعودية</h2><p>البن الهرري والخولاني، مع الهيل والزعفران حسب ذوقك.</p></div>
+          <div class="bhead__tools"><a class="link-arrow" href="shop.html?cat=hareri">عرض الكل</a><div data-nav="saudi"></div></div>
+        </div>
+        <div data-slot="saudi"></div>
+      </div>
+    </section>
+
+    <!-- Our story -->
+    <section class="ourstory" id="story">
+      <div class="wrap ourstory__grid">
+        <div class="ourstory__media">
+          <img class="ourstory__branch" src="assets/img/branch-tr.webp" alt="" width="300" height="329" aria-hidden="true" loading="lazy">
+          <div class="ourstory__arch ourstory__arch--main"><img src="assets/img/tote.webp" alt="شنطة غاليا الكريمية بنقش أغصان البن" width="540" height="720" loading="lazy"></div>
+          <div class="ourstory__arch ourstory__arch--small"><img src="assets/img/card.webp" alt="كرت شكر غاليا بجانب فنجان قهوة" width="300" height="400" loading="lazy"></div>
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 200 200" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="seal-c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+              <text><textPath href="#seal-c" xlink:href="#seal-c">every cup tells a story · every cup tells a story ·</textPath></text></svg>
+            <img src="assets/img/logo-green.svg" alt="" width="70" height="42">
+          </div>
+        </div>
+        <div class="ourstory__text">
+          <span class="eyebrow">قصتنا</span>
+          <h2>القهوة عندنا <em>أكثر من مجرد مشروب</em></h2>
+          <p class="ourstory__lead">نؤمن أن القهوة جزء من أصالتنا وتفاصيل يومنا الجميلة. ومن هنا بدأت غاليا.</p>
+          <p>نهتم بتقديم تشكيلة مختارة من أجود أنواع القهوة، من البن الهرري والخولاني إلى القهوة التركية وقهوة اللوز الحجازية، مع الحرص على اختيار المنتجات بعناية لتناسب مختلف الأذواق والمناسبات.</p>
+          <ol class="values">
+            <li><span class="values__no">01</span><strong>جودة المنتج</strong><span>محاصيل نختارها بعناية</span></li>
+            <li><span class="values__no">02</span><strong>تنوّع النكهات</strong><span>لكل ذوق ومجلس قهوته</span></li>
+            <li><span class="values__no">03</span><strong>أصالة المذاق</strong><span>طعم يشبه مجالسنا</span></li>
+          </ol>
+          <div class="ourstory__sign">
+            <a class="link-arrow" href="page.html?p=about">اقرأ قصتنا كاملة <svg class="i-fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo banner: gifts & hospitality -->
+    <section class="block">
+      <div class="wrap">
+        <div class="promo">
+          <img class="promo__branch" src="assets/img/branch-bl.webp" alt="" width="240" height="222" aria-hidden="true" loading="lazy">
+          <div>
+            <span class="eyebrow">للضيافة والهدايا</span>
+            <h2>هدية تليق بالغاليين</h2>
+            <p>قهوة غاليا مغلّفة بعناية بهوية غاليا، اختيار جميل للضيافة في رمضان والأعياد، والتوزيعات، وهدايا الأحباب.</p>
+            <a class="btn btn--light" href="shop.html">اختر هديتك</a>
+          </div>
+          <div class="promo__pics" aria-hidden="true">
+            <img src="assets/img/tote.webp" alt="" width="150" height="188" loading="lazy">
+            <img src="assets/img/product-1.webp" alt="" width="150" height="188" loading="lazy">
+            <img src="assets/img/card.webp" alt="" width="150" height="188" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Turkish & Hijazi rail -->
+    <section class="block" style="padding-block-start:0">
+      <div class="wrap">
+        <div class="bhead">
+          <div><h2>التركية والحجازية</h2><p>القهوة التركية بطحنها الناعم، وقهوة اللوز من التراث الحجازي.</p></div>
+          <div class="bhead__tools"><a class="link-arrow" href="shop.html?cat=turkish">عرض الكل</a><div data-nav="more"></div></div>
+        </div>
+        <div data-slot="more"></div>
+      </div>
+    </section>
+
+    <!-- Choose your coffee: numbered guide -->
+    <section class="sec choose">
+      <img class="choose__branch" src="assets/img/branch-bl.webp" alt="" width="420" height="388" aria-hidden="true" loading="lazy">
+      <div class="wrap choose__grid">
+        <div class="choose__head">
+          <span class="eyebrow">دليل أنواع القهوة</span>
+          <h2>أي قهوة تناسبك؟</h2>
+          <p class="choose__lead">أربعة أنواع، لكل واحد مذاقه ومجلسه. النقاط توضّح قوة النكهة من الأخف إلى الأقوى.</p>
+        </div>
+        <div class="steps" id="steps"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec faq" id="faq">
+      <div class="wrap faq__grid">
+        <div class="faq__head">
+          <span class="eyebrow">الأسئلة الشائعة</span>
+          <h2>عندك سؤال؟</h2>
+          <p>جمعنا لك إجابات أكثر الأسئلة تكراراً. وإن لم تجد إجابتك، فريقنا جاهز يساعدك.</p>
+          <div class="faq__contact">
+            <a class="btn btn--primary" href="https://wa.me/966557169386" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+            <a class="link-arrow" href="page.html?p=faq">كل الأسئلة <svg class="i-fwd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></a>
+          </div>
+        </div>
+        <div class="acc" id="faq-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
