@@ -406,11 +406,13 @@
     $('#qv-in').innerHTML = `
       <button class="icon-btn qv__close" data-qv-close aria-label="إغلاق">${ic.close}</button>
       <div class="qv__img">${media(p, 'lg')}</div>
-      <div>
+      <div class="qv__head">
         <span class="pc__cat">${c.name}</span>
         <h2>${p.name}</h2>
-        <span class="strength">قوة النكهة ${dots(p.strength, 'dots--lg')}</span>
-        <div class="pdp__price" id="qv-price"><span data-now>${priceHTML(p, w0)}</span><small>شامل الضريبة</small>${p.discount ? `<span class="save">وفّر ${p.discount}%</span>` : ''}</div>
+        <span class="strength">${dots(p.strength)}</span>
+        <div class="pdp__price" id="qv-price"><span data-now>${priceHTML(p, w0)}</span>${p.discount ? `<span class="save">وفّر ${p.discount}%</span>` : ''}</div>
+      </div>
+      <div class="qv__opts">
         ${optionsForm(p, 'qv-form', w0)}
         <a class="link-arrow qv__more" href="product.html?id=${p.id}">تفاصيل المنتج ${ic.arrow}</a>
       </div>`;

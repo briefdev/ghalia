@@ -558,21 +558,64 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- quick view dialog ---------- */
 .qv {
-  width: min(880px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+  width: min(860px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
   padding: 0; border: 0; border-radius: 18px; background: var(--paper); color: var(--green-ink);
-  overflow: auto;
+  overflow: auto; overscroll-behavior: contain;
 }
 .qv::backdrop { background: rgba(43, 49, 36, .5); }
-.qv__in { display: grid; gap: var(--s-5); padding: var(--s-5); position: relative; }
+.qv__in {
+  position: relative; display: grid; gap: var(--s-3) var(--s-6);
+  grid-template-columns: 1fr 1fr; grid-template-areas: 'img head' 'img opts';
+  padding: var(--s-6); align-items: start;
+}
 .qv__close { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 3; background: var(--paper); }
-.qv__img { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--sand); }
+.qv__img { grid-area: img; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--sand); }
 .qv__img img { width: 100%; height: 100%; object-fit: cover; }
-.qv h2 { font-size: 2rem; margin-block: 4px var(--s-2); }
-.qv .pdp__price { margin-block: var(--s-4); font-size: 2rem; }
-.qv .opt { margin-block-start: var(--s-4); }
-.qv .buy { margin-block: var(--s-5) var(--s-3); }
-.qv__more { font-size: var(--fs-sm); }
-@media (min-width: 760px) { .qv__in { grid-template-columns: 1fr 1fr; padding: var(--s-6); } }
+.qv__head { grid-area: head; padding-inline-end: 40px; }
+.qv__head h2 { font-size: 1.9rem; line-height: 1.2; margin-block: 2px 4px; }
+.qv .pdp__price { margin-block: var(--s-3) 0; font-size: 1.8rem; }
+.qv__opts { grid-area: opts; }
+.qv .opt { margin-block-start: var(--s-3); }
+.qv .opt legend { font-size: var(--fs-xs); margin-block-end: 6px; }
+.qv .opt__list { gap: 6px; }
+.qv .opt__list span { min-height: 38px; padding-inline: var(--s-3); font-size: 14px; }
+.qv .buy { margin-block: var(--s-4) var(--s-3); }
+.qv__more { font-size: var(--fs-xs); }
+
+/* mobile: compact bottom sheet, buy bar always visible */
+@media (max-width: 759px) {
+  .qv {
+    width: 100%; max-width: 100%; max-height: 88dvh;
+    margin: auto 0 0; border-radius: 18px 18px 0 0;
+  }
+  .qv__in {
+    grid-template-columns: 76px 1fr; grid-template-areas: 'img head' 'opts opts';
+    gap: var(--s-3); padding: var(--s-4) var(--s-4) 0;
+  }
+  .qv__in::before { /* grab handle */
+    content: ''; position: absolute; top: 6px; inset-inline: 0; margin-inline: auto;
+    width: 40px; height: 4px; border-radius: 4px; background: var(--line-strong);
+  }
+  .qv__img { width: 76px; height: 95px; aspect-ratio: auto; border-radius: 38px 38px 8px 8px; margin-block-start: 6px; }
+  .qv__img .ph b { display: none; }
+  .qv__img .ph img { width: 70%; }
+  .qv__head { padding-inline-end: 36px; padding-block-start: 6px; }
+  .qv__head h2 { font-size: 1.35rem; }
+  .qv__head .pc__cat { display: none; }
+  .qv .pdp__price { font-size: 1.45rem; margin-block-start: 4px; }
+  .qv .save { font-size: 11px; padding: 2px 8px; }
+  .qv .opt { margin-block-start: var(--s-3); }
+  .qv .opt__list span { min-height: 36px; padding-inline: 10px; font-size: 13px; }
+  .qv .opt__list span small { display: none; }
+  .qv .buy {
+    position: sticky; bottom: 0; z-index: 2;
+    margin: var(--s-4) calc(-1 * var(--s-4)) 0; padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom));
+    background: var(--paper); border-block-start: 1px solid var(--line);
+    box-shadow: 0 -10px 20px -16px rgba(43, 49, 36, .5);
+  }
+  .qv .buy .btn { min-height: 48px; }
+  .qv__more { display: none; }
+}
 
 /* header count bump */
 .cart-count.bump { animation: bump .45s var(--ease); }
@@ -941,3 +984,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* product page without photo thumbnails */
 @media (min-width: 960px) { .gallery:not(:has(.thumbs)) { grid-template-columns: 1fr; } }
 .gallery__main .ph b { font-size: clamp(1.8rem, 1rem + 3vw, 3rem); }
+/* keep the story seal and hero stamp inside the screen on phones */
+@media (max-width: 899px) {
+  .seal { inset-inline-start: 2%; }
+  .ourstory__branch { inset-inline-start: 46%; top: -6%; }
+  .hero__stamp { inset-inline-start: -4%; }
+}
+@media (max-width: 480px) {
+  .pc__unit { display: none; }
+  .pc .price { white-space: nowrap; }
+}
+.qv__close:focus-visible { outline-offset: 0; }
