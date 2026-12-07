@@ -887,3 +887,57 @@ ul { margin: 0; padding: 0; list-style: none; }
 .pay--light { margin-block-start: var(--s-3); }
 .pay--light img { border: 1px solid var(--line); }
 .suggest { background: var(--sand-2); }
+
+/* ---------- photo-less product tile (e.g. Turkish coffee) ---------- */
+.ph {
+  position: relative; width: 100%; height: 100%; min-height: 100%;
+  display: grid; place-content: center; justify-items: center; gap: 10%;
+  background: var(--berry) url('../assets/img/branch-tr.webp') no-repeat;
+  background-size: 62%; background-position: left -22% top -18%;
+  color: var(--sand); text-align: center; overflow: hidden;
+}
+.ph::after { content: ''; position: absolute; inset: 0; background: rgba(115, 42, 45, .72); }
+.ph > * { position: relative; z-index: 1; }
+.ph img { width: 42%; height: auto; }
+.ph b { font-family: var(--f-display); font-weight: 600; font-size: clamp(1.1rem, .8rem + 1.2vw, 1.6rem); line-height: 1.2; padding-inline: 8px; }
+.ph--xs img { width: 70%; }
+.ph--xs b, .ph--sm b { display: none; }
+.ph--sm img { width: 64%; }
+.ph--xl b { font-size: clamp(1.8rem, 1rem + 3vw, 3rem); }
+.ph--xl img { width: 36%; }
+.ci__img { display: block; width: 76px; height: 95px; overflow: hidden; border-radius: 38px 38px var(--radius-sm) var(--radius-sm); background: var(--sand); }
+.ci__img > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* "all products" arch */
+.tone-ink { background: var(--green-ink); color: var(--sand); }
+.cat__all { font-family: var(--f-display); font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.6rem); line-height: 1; }
+
+/* roast row on cards */
+.pc__r { margin-block-start: var(--s-2); }
+.pc__r button { font-size: 12px; }
+
+/* ---------- Saudi feature cards (full options inline) ---------- */
+.duo { display: grid; gap: var(--s-5); }
+@media (min-width: 1100px) { .duo { grid-template-columns: 1fr 1fr; } }
+.pw {
+  display: grid; gap: var(--s-4);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: var(--s-3);
+}
+@media (min-width: 600px) { .pw { grid-template-columns: 0.8fr 1.2fr; padding: var(--s-4); gap: var(--s-5); } }
+.pw__media { position: relative; }
+.pw__img { display: block; height: 100%; min-height: 260px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 999px 999px 12px 12px; background: var(--sand); }
+@media (min-width: 600px) { .pw__img { aspect-ratio: auto; } }
+.pw__img img { width: 100%; height: 100%; object-fit: cover; }
+.pw__media .tag { top: auto; bottom: 12px; }
+.pw__body { padding-block: var(--s-2); }
+.pw__name { font-size: 1.9rem; line-height: 1.2; margin-block: 2px var(--s-2); }
+.pw__name a:hover { color: var(--green); }
+.pw .pdp__price { font-size: 1.9rem; margin-block: var(--s-3) 0; }
+.pw .opt { margin-block-start: var(--s-3); }
+.pw .opt legend { margin-block-end: var(--s-2); font-size: var(--fs-xs); }
+.pw .opt__list span { min-height: 38px; padding-inline: var(--s-3); font-size: 14px; }
+.pw .buy { margin-block: var(--s-4) 0; }
+.pw .qty--lg button { height: 44px; }
+/* product page without photo thumbnails */
+@media (min-width: 960px) { .gallery:not(:has(.thumbs)) { grid-template-columns: 1fr; } }
+.gallery__main .ph b { font-size: clamp(1.8rem, 1rem + 3vw, 3rem); }

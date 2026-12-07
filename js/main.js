@@ -10,6 +10,12 @@
   // unit price after discount (weight + addon); was = before discount
   const was = (p, w = 0, a = 0) => p.weights[w].price + p.addons[a].price;
   const unit = (p, w = 0, a = 0) => (p.discount ? Math.round(was(p, w, a) * (1 - p.discount / 100)) : was(p, w, a));
+  // product visual: photo, or a typographic tile when the product has no image
+  const media = (p, size = 'md') =>
+    p.images.length
+      ? `<img src="${p.images[0]}" alt="${p.name}" width="400" height="400" loading="lazy">`
+      : `<span class="ph ph--${size}" role="img" aria-label="${p.name}"><img src="assets/img/logo-cream.svg" alt="" width="80" height="48"><b>${catById(p.cat).name}</b></span>`;
+  const countLabel = (n) => (n === 1 ? 'منتج واحد' : n === 2 ? 'منتجان' : n <= 10 ? `${n} منتجات` : `${n} منتج`);
   const minPrice = (p) => Math.min(...p.weights.map((_, i) => unit(p, i)));
   const priceHTML = (p, w = 0, a = 0, qty = 1) =>
     `${fmt(unit(p, w, a) * qty)}${p.discount ? ` <s class="was">${fmt(was(p, w, a) * qty)}</s>` : ''}`;
@@ -209,18 +215,18 @@
   // ---------- cart (localStorage) ----------
   const KEY = 'ghalia-cart';
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
-  let cart = load();
+  let cart = load().filter((l) => prodById(l.id));
   const save = () => { localStorage.setItem(KEY, JSON.stringify(cart)); renderCart(); };
   const lineTotal = (l) => {
     const p = prodById(l.id);
     return unit(p, l.w, l.a) * l.qty;
   };
 
-  G.addToCart = (id, w = 0, a = 0, qty = 1, open = true) => {
-    const key = `${id}|${w}|${a}`;
+  G.addToCart = (id, w = 0, a = 0, qty = 1, open = true, r = 0) => {
+    const key = `${id}|${w}|${a}|${r}`;
     const hit = cart.find((l) => l.key === key);
     if (hit) hit.qty += qty;
-    else cart.push({ key, id, w, a, qty });
+    else cart.push({ key, id, w, a, r, qty });
     save();
     if (open) openPanel('cart');
     else {
@@ -245,10 +251,10 @@
         const p = prodById(l.id);
         const addon = p.addons[l.a];
         return `<div class="ci" data-key="${l.key}">
-          <img src="${p.images[0]}" alt="" width="76" height="95" loading="lazy">
+          <span class="ci__img">${media(p, 'xs')}</span>
           <div>
             <h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
-            <div class="ci__meta">${p.weights[l.w].label}${addon.price || p.addons.length > 1 ? ' · ' + addon.label : ''}</div>
+            <div class="ci__meta">${p.weights[l.w].label}${p.roasts ? ' · ' + p.roasts[l.r || 0] : ''}${p.addons.length > 1 ? ' · ' + addon.label : ''}</div>
             <div class="qty"><button data-q="1" aria-label="زيادة">${ic.plus}</button><span>${l.qty}</span><button data-q="-1" aria-label="إنقاص">${ic.minus}</button></div>
           </div>
           <div style="text-align:end"><div class="ci__price">${fmt(lineTotal(l))}</div><button class="ci__rm" data-rm>حذف</button></div>
@@ -277,7 +283,7 @@
 
   // ---------- wishlist (localStorage) ----------
   const WKEY = 'ghalia-wish';
-  let wish = (() => { try { return JSON.parse(localStorage.getItem(WKEY)) || []; } catch { return []; } })();
+  let wish = (() => { try { return JSON.parse(localStorage.getItem(WKEY)) || []; } catch { return []; } })().filter((id) => prodById(id));
   const renderWish = () => {
     $$('.wish-count').forEach((el) => { el.textContent = wish.length; el.dataset.n = wish.length; });
     $$('[data-wish]').forEach((b) => b.setAttribute('aria-pressed', wish.includes(b.dataset.wish)));
@@ -298,7 +304,7 @@
     return `<article class="pc" data-id="${p.id}">
       <div class="pc__media">
         <button class="pc__img" data-qv="${p.id}" aria-label="طلب سريع: ${p.name}">
-          <img src="${p.images[0]}" alt="${p.name}" width="400" height="400" loading="lazy">
+          ${media(p)}
         </button>
         <span class="pc__qv" aria-hidden="true">طلب سريع</span>
         ${tag}
@@ -309,6 +315,9 @@
         <h3 class="pc__name"><a href="product.html?id=${p.id}">${p.name}</a></h3>
         ${dots(p.strength)}
       </div>
+      ${p.roasts ? `<div class="pc__w pc__r" role="group" aria-label="الحمسة">
+        ${p.roasts.map((x, i) => `<button type="button" data-r="${i}" aria-pressed="${i === 0}">${x}</button>`).join('')}
+      </div>` : ''}
       <div class="pc__w" role="group" aria-label="الوزن">
         ${p.weights.map((w, i) => `<button type="button" data-w="${i}" aria-pressed="${i === 0}">${w.label}</button>`).join('')}
       </div>
@@ -318,6 +327,8 @@
   };
 
   document.addEventListener('click', (e) => {
+    const rb = e.target.closest('.pc__r [data-r]');
+    if (rb) { $$('[data-r]', rb.parentElement).forEach((x) => x.setAttribute('aria-pressed', x === rb)); return; }
     const wb = e.target.closest('.pc__w [data-w]');
     if (wb) {
       const card = wb.closest('.pc');
@@ -330,7 +341,8 @@
     if (add) {
       const card = add.closest('.pc');
       const w = +($('.pc__w [aria-pressed="true"]', card)?.dataset.w || 0);
-      G.addToCart(add.dataset.add, w, 0, 1, false);
+      const r = +($('.pc__r [aria-pressed="true"]', card)?.dataset.r || 0);
+      G.addToCart(add.dataset.add, w, 0, 1, false, r);
       add.classList.add('is-done');
       add.innerHTML = `${ic.check}<span>أُضيف للسلة</span>`;
       setTimeout(() => { add.classList.remove('is-done'); add.innerHTML = `${ic.bag}<span>أضف للسلة</span>`; }, 1600);
@@ -342,9 +354,31 @@
     if (qv) return quickView(qv.dataset.qv, +($('.pc__w [aria-pressed="true"]', qv.closest('.pc') || document.body)?.dataset.w || 0));
   });
 
+  // ---------- wide feature card: full options inline ----------
+  G.cardWide = (p) => {
+    const c = catById(p.cat);
+    return `<article class="pw" data-id="${p.id}">
+      <div class="pw__media">
+        <a class="pw__img" href="product.html?id=${p.id}" tabindex="-1" aria-hidden="true">${media(p, 'lg')}</a>
+        ${p.discount ? `<span class="tag">خصم ${p.discount}%</span>` : p.badge ? `<span class="tag">${p.badge}</span>` : ''}
+        <button class="wish" data-wish="${p.id}" aria-pressed="${wish.includes(p.id)}" aria-label="أضف ${p.name} للمفضلة">${ic.heart}</button>
+      </div>
+      <div class="pw__body">
+        <span class="pc__cat">${c.name}</span>
+        <h3 class="pw__name"><a href="product.html?id=${p.id}">${p.name}</a></h3>
+        <span class="strength">قوة النكهة ${dots(p.strength, 'dots--lg')}</span>
+        <div class="pdp__price" id="wp-${p.id}"><span data-now>${priceHTML(p)}</span><small>شامل الضريبة</small>${p.discount ? `<span class="save">وفّر ${p.discount}%</span>` : ''}</div>
+        ${optionsForm(p, `wf-${p.id}`)}
+      </div>
+    </article>`;
+  };
+
   // ---------- options form (shared by quick view + product page) ----------
   const optionsForm = (p, id, w0 = 0) => `
     <form id="${id}">
+      ${p.roasts ? `<fieldset class="opt"><legend>الحمسة</legend><div class="opt__list">
+        ${p.roasts.map((x, i) => `<label><input type="radio" name="r" value="${i}" ${i === 0 ? 'checked' : ''}><span>${x}</span></label>`).join('')}
+      </div></fieldset>` : ''}
       <fieldset class="opt"><legend>الوزن</legend><div class="opt__list">
         ${p.weights.map((x, i) => `<label><input type="radio" name="w" value="${i}" ${i === w0 ? 'checked' : ''}><span>${x.label} <small>${fmt(unit(p, i))}</small></span></label>`).join('')}
       </div></fieldset>
@@ -357,11 +391,11 @@
       </div>
     </form>`;
   const bindOptions = (form, p, priceEl, onAdd, w0 = 0) => {
-    let w = w0, a = 0, qty = 1;
+    let w = w0, a = 0, r = 0, qty = 1;
     const upd = () => { $('[data-now]', priceEl).innerHTML = priceHTML(p, w, a, qty); $('[data-qty]', form).textContent = qty; };
-    form.addEventListener('change', () => { w = +form.w.value; a = form.a ? +form.a.value : 0; upd(); });
+    form.addEventListener('change', () => { w = +form.w.value; a = form.a ? +form.a.value : 0; r = form.r ? +form.r.value : 0; upd(); });
     form.addEventListener('click', (e) => { const s = e.target.closest('[data-step]'); if (s) { qty = Math.max(1, qty + +s.dataset.step); upd(); } });
-    form.addEventListener('submit', (e) => { e.preventDefault(); onAdd(w, a, qty); });
+    form.addEventListener('submit', (e) => { e.preventDefault(); onAdd(w, a, qty, r); });
   };
 
   // ---------- quick view ----------
@@ -371,7 +405,7 @@
     const dlg = $('#qv');
     $('#qv-in').innerHTML = `
       <button class="icon-btn qv__close" data-qv-close aria-label="إغلاق">${ic.close}</button>
-      <div class="qv__img"><img src="${p.images[0]}" alt="${p.name}" width="600" height="600"></div>
+      <div class="qv__img">${media(p, 'lg')}</div>
       <div>
         <span class="pc__cat">${c.name}</span>
         <h2>${p.name}</h2>
@@ -380,7 +414,7 @@
         ${optionsForm(p, 'qv-form', w0)}
         <a class="link-arrow qv__more" href="product.html?id=${p.id}">تفاصيل المنتج ${ic.arrow}</a>
       </div>`;
-    bindOptions($('#qv-form'), p, $('#qv-price'), (w, a, q) => { dlg.close(); G.addToCart(p.id, w, a, q); }, w0);
+    bindOptions($('#qv-form'), p, $('#qv-price'), (w, a, q, r) => { dlg.close(); G.addToCart(p.id, w, a, q, true, r); }, w0);
     $('[data-qv-close]', dlg).onclick = () => dlg.close();
     dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
     dlg.showModal();
@@ -435,16 +469,18 @@
       $('#cats').innerHTML = G.categories
         .map((c) => `<a class="cat" href="shop.html?cat=${c.id}">
             <span class="cat__arch tone-${c.tone}"><span class="cat__no">${c.no}</span>${dots(c.strength)}</span>
-            <strong>${c.name}</strong><small>${count(c.id)} منتجات</small></a>`)
+            <strong>${c.name}</strong><small>${countLabel(count(c.id))}</small></a>`)
         .join('') +
-        `<a class="cat" href="shop.html"><span class="cat__arch"><img src="assets/img/product-2.webp" alt="" width="150" height="188" loading="lazy"></span><strong>كل المنتجات</strong><small>${P.length} منتج</small></a>`;
+        `<a class="cat" href="shop.html"><span class="cat__arch tone-ink"><span class="cat__all">الكل</span></span><strong>كل المنتجات</strong><small>${countLabel(P.length)}</small></a>`;
       const fill = (slot, list) => {
         const el = $(`[data-slot="${slot}"]`);
         el.innerHTML = G.rail(`rail-${slot}`, list);
         $(`[data-nav="${slot}"]`).innerHTML = railNav(`rail-${slot}`);
       };
       fill('best', G.best.map(prodById));
-      fill('saudi', P.filter((p) => p.cat === 'hareri' || p.cat === 'khawlani'));
+      const saudi = P.filter((p) => p.cat === 'hareri' || p.cat === 'khawlani');
+      $('[data-slot="saudi"]').innerHTML = `<div class="duo">${saudi.map(G.cardWide).join('')}</div>`;
+      saudi.forEach((p) => bindOptions($(`#wf-${p.id}`), p, $(`#wp-${p.id}`), (w, a, q, r) => G.addToCart(p.id, w, a, q, false, r)));
       fill('more', P.filter((p) => p.cat === 'turkish' || p.cat === 'almond'));
       $('#faq-list').innerHTML = G.faq.map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('');
       $('#steps').innerHTML = G.categories
@@ -495,8 +531,8 @@
       document.title = `${p.name} | غاليا`;
       $('#pdp').innerHTML = `
         <div class="gallery">
-          <div class="thumbs">${p.images.map((src, i) => `<button data-img="${i}" aria-current="${i === 0}" aria-label="صورة ${i + 1}"><img src="${src}" alt="" width="72" height="90"></button>`).join('')}</div>
-          <div class="gallery__main"><img id="main-img" src="${p.images[0]}" alt="${p.name}" width="800" height="1000"></div>
+          ${p.images.length > 1 ? `<div class="thumbs">${p.images.map((src, i) => `<button data-img="${i}" aria-current="${i === 0}" aria-label="صورة ${i + 1}"><img src="${src}" alt="" width="72" height="90"></button>`).join('')}</div>` : ''}
+          <div class="gallery__main" id="main-img">${media(p, 'xl')}</div>
         </div>
         <div class="pdp__info">
           <nav class="crumbs" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><a href="shop.html?cat=${c.id}">${c.name}</a></nav>
@@ -522,11 +558,11 @@
             <details><summary>الاستبدال والاسترجاع</summary><p>يمكن طلب الاسترجاع في حال وصول منتج تالف أو غير مطابق، مع الإبلاغ خلال 24 ساعة من الاستلام. <a class="link-arrow" href="page.html?p=returns">السياسة كاملة</a></p></details>
           </div>
         </div>`;
-      bindOptions($('#buy-form'), p, $('#price'), (w, a, q) => G.addToCart(p.id, w, a, q));
-      $('.thumbs').addEventListener('click', (e) => {
+      bindOptions($('#buy-form'), p, $('#price'), (w, a, q, r) => G.addToCart(p.id, w, a, q, true, r));
+      $('.thumbs')?.addEventListener('click', (e) => {
         const b = e.target.closest('[data-img]');
         if (!b) return;
-        $('#main-img').src = p.images[+b.dataset.img];
+        $('#main-img img').src = p.images[+b.dataset.img];
         $$('.thumbs button').forEach((x) => x.setAttribute('aria-current', x === b));
       });
       const rel = G.products.filter((x) => x.id !== p.id);
@@ -565,11 +601,11 @@
             const c = catById(p.cat);
             const addon = p.addons[l.a];
             return `<div class="cl" data-key="${l.key}">
-              <a class="cl__img" href="product.html?id=${p.id}"><img src="${p.images[0]}" alt="${p.name}" width="96" height="120" loading="lazy">${p.discount ? `<span class="tag">خصم ${p.discount}%</span>` : ''}</a>
+              <a class="cl__img" href="product.html?id=${p.id}">${media(p, 'sm')}${p.discount ? `<span class="tag">خصم ${p.discount}%</span>` : ''}</a>
               <div class="cl__info">
                 <span class="pc__cat">${c.name}</span>
                 <h3><a href="product.html?id=${p.id}">${p.name}</a></h3>
-                <div class="cl__meta"><span>الوزن: ${p.weights[l.w].label}</span>${p.addons.length > 1 ? `<span>الإضافة: ${addon.label}</span>` : ''}</div>
+                <div class="cl__meta"><span>الوزن: ${p.weights[l.w].label}</span>${p.roasts ? `<span>${p.roasts[l.r || 0]}</span>` : ''}${p.addons.length > 1 ? `<span>الإضافة: ${addon.label}</span>` : ''}</div>
                 <div class="cl__unit">${priceHTML(p, l.w, l.a)} <small>للوحدة</small></div>
               </div>
               <div class="qty"><button data-q="1" aria-label="زيادة">${ic.plus}</button><span>${l.qty}</span><button data-q="-1" aria-label="إنقاص">${ic.minus}</button></div>
