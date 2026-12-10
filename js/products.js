@@ -48,75 +48,63 @@ const W = (a, b, c) => [
   { label: '500 جم', price: b },
   { label: '1 كجم', price: c },
 ];
-// Roast level ("الحمسة") — no price difference
-const ROASTS = ['حمسة وسط', 'حمسة غامقة'];
-const ADDONS_SAUDI = [
-  { label: 'بدون إضافات', price: 0 },
-  { label: 'هيل', price: 6 },
-  { label: 'عويدي', price: 5 },
-  { label: 'زعفران', price: 15 },
-  { label: 'جميع الإضافات', price: 22 },
-];
-const ADDONS_TURKISH = [
-  { label: 'سادة', price: 0 },
-  { label: 'بالهيل', price: 6 },
-];
+const ONE = [{ label: 'كما هي', price: 0 }]; // no add-on choice
 const IMGS = ['assets/img/product-1.webp', 'assets/img/product-2.webp', 'assets/img/product-3.webp'];
 // images: [] → the card shows a typographic tile instead of a photo (Turkish: the bag says "Saudi coffee")
+// Roast level & add-ons are described in the product description for now (client request).
 
 GHALIA.products = [
   {
     id: 'hareri',
     cat: 'hareri',
     name: 'قهوة سعودية — بن هرري',
-    note: 'حمسة وسط أو غامقة · مع الإضافات حسب ذوقك',
+    note: 'بن هرري مختار بعناية',
     badge: 'الأكثر طلباً',
     strength: 3,
-    roasts: ROASTS,
     weights: W(45, 85, 160),
-    addons: ADDONS_SAUDI,
+    addons: ONE,
     images: IMGS,
   },
   {
     id: 'khawlani',
     cat: 'khawlani',
     name: 'قهوة سعودية — بن خولاني',
-    note: 'حمسة وسط أو غامقة · مع الإضافات حسب ذوقك',
-    discount: 20, // percent off every option (placeholder offer)
+    note: 'بن خولاني بمذاق أصيل',
+    discount: 20, // percent off every weight (placeholder offer)
     strength: 4,
-    roasts: ROASTS,
     weights: W(55, 105, 199),
-    addons: ADDONS_SAUDI,
+    addons: ONE,
     images: IMGS,
   },
   {
-    id: 'turkish-classic',
+    id: 'turkish-plain',
     cat: 'turkish',
-    name: 'قهوة تركية',
+    name: 'قهوة تركية سادة',
     note: 'طحن ناعم · للتحضير التقليدي',
     strength: 5,
     weights: W(35, 65, 120),
-    addons: ADDONS_TURKISH,
+    addons: ONE,
     images: [],
   },
   {
     id: 'turkish-cardamom',
     cat: 'turkish',
     name: 'قهوة تركية بالهيل',
-    note: 'طحن ناعم · رائحة زكية',
+    note: 'طحن ناعم · رائحة الهيل',
     strength: 5,
     weights: W(39, 72, 135),
-    addons: [{ label: 'كما هي', price: 0 }],
+    addons: ONE,
     images: [],
   },
   {
-    id: 'turkish-dark',
+    id: 'turkish-mastic',
     cat: 'turkish',
-    name: 'قهوة تركية — تحميص غامق',
-    note: 'مذاق قوي · طحن ناعم جداً',
+    name: 'قهوة تركية بالمستكة',
+    note: 'طحن ناعم · نكهة المستكة',
+    badge: 'جديد',
     strength: 5,
-    weights: W(37, 69, 128),
-    addons: ADDONS_TURKISH,
+    weights: W(42, 78, 145),
+    addons: ONE,
     images: [],
   },
   {
@@ -124,26 +112,15 @@ GHALIA.products = [
     cat: 'almond',
     name: 'قهوة اللوز الحجازية',
     note: 'نكهة اللوز · من التراث الحجازي',
-    badge: 'جديد',
     strength: 2,
     weights: W(40, 75, 140),
-    addons: [{ label: 'كما هي', price: 0 }],
-    images: IMGS,
-  },
-  {
-    id: 'almond-cardamom',
-    cat: 'almond',
-    name: 'قهوة اللوز الحجازية بالهيل',
-    note: 'نكهة اللوز مع الهيل',
-    strength: 2,
-    weights: W(45, 84, 155),
-    addons: [{ label: 'كما هي', price: 0 }],
+    addons: ONE,
     images: IMGS,
   },
 ];
 
 // Home rails (merchant-editable in the Salla theme)
-GHALIA.best = ['hareri', 'khawlani', 'turkish-classic', 'almond-hijazi', 'turkish-cardamom', 'almond-cardamom'];
+GHALIA.best = ['hareri', 'khawlani', 'turkish-plain', 'almond-hijazi', 'turkish-cardamom', 'turkish-mastic'];
 
 // Demo coupons — in Salla, coupons are created from the merchant dashboard
 GHALIA.coupons = {

@@ -995,3 +995,5 @@ ul { margin: 0; padding: 0; list-style: none; }
   .pc .price { white-space: nowrap; }
 }
 .qv__close:focus-visible { outline-offset: 0; }
+.footer__sub { margin-block-start: var(--s-5); }
+.footer__all { display: inline-block; margin-block-start: var(--s-4); font-size: var(--fs-sm); font-weight: 600; color: var(--paper); border-block-end: 1px solid rgba(223, 214, 203, .4); }

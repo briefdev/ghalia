@@ -100,8 +100,11 @@
             <p>متجر إلكتروني متخصص في تقديم أجود أنواع البن والقهوة، بعناية في اختيار المحاصيل وجودتها، لتجربة قهوة تجمع بين الأصالة والجودة والذوق الرفيع.</p>
           </div>
           <div>
-            <h3>تسوّق</h3>
-            <ul>${G.categories.map((c) => `<li><a href="shop.html?cat=${c.id}">${c.name}</a></li>`).join('')}<li><a href="shop.html">كل المنتجات</a></li></ul>
+            <h3>البن والقهوة السعودية</h3>
+            <ul><li><a href="shop.html?cat=hareri">هرري</a></li><li><a href="shop.html?cat=khawlani">خولاني</a></li></ul>
+            <h3 class="footer__sub">أنواع أخرى</h3>
+            <ul><li><a href="shop.html?cat=turkish">قهوة تركية</a></li><li><a href="shop.html?cat=almond">قهوة اللوز الحجازية</a></li></ul>
+            <a class="footer__all" href="shop.html">كل المنتجات ←</a>
           </div>
           <div>
             <h3>معلومات</h3>
