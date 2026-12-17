@@ -316,7 +316,6 @@
       <div class="pc__info">
         <span class="pc__cat">${c.name}</span>
         <h3 class="pc__name"><a href="product.html?id=${p.id}">${p.name}</a></h3>
-        ${dots(p.strength)}
       </div>
       ${p.roasts ? `<div class="pc__w pc__r" role="group" aria-label="الحمسة">
         ${p.roasts.map((x, i) => `<button type="button" data-r="${i}" aria-pressed="${i === 0}">${x}</button>`).join('')}
@@ -369,7 +368,6 @@
       <div class="pw__body">
         <span class="pc__cat">${c.name}</span>
         <h3 class="pw__name"><a href="product.html?id=${p.id}">${p.name}</a></h3>
-        <span class="strength">قوة النكهة ${dots(p.strength, 'dots--lg')}</span>
         <div class="pdp__price" id="wp-${p.id}"><span data-now>${priceHTML(p)}</span><small>شامل الضريبة</small>${p.discount ? `<span class="save">وفّر ${p.discount}%</span>` : ''}</div>
         ${optionsForm(p, `wf-${p.id}`)}
       </div>
@@ -412,7 +410,6 @@
       <div class="qv__head">
         <span class="pc__cat">${c.name}</span>
         <h2>${p.name}</h2>
-        <span class="strength">${dots(p.strength)}</span>
         <div class="pdp__price" id="qv-price"><span data-now>${priceHTML(p, w0)}</span>${p.discount ? `<span class="save">وفّر ${p.discount}%</span>` : ''}</div>
       </div>
       <div class="qv__opts">
@@ -473,7 +470,7 @@
       const count = (cat) => P.filter((p) => p.cat === cat).length;
       $('#cats').innerHTML = G.categories
         .map((c) => `<a class="cat" href="shop.html?cat=${c.id}">
-            <span class="cat__arch tone-${c.tone}"><span class="cat__no">${c.no}</span>${dots(c.strength)}</span>
+            <span class="cat__arch tone-${c.tone}"><span class="cat__no">${c.no}</span></span>
             <strong>${c.name}</strong><small>${countLabel(count(c.id))}</small></a>`)
         .join('') +
         `<a class="cat" href="shop.html"><span class="cat__arch tone-ink"><span class="cat__all">الكل</span></span><strong>كل المنتجات</strong><small>${countLabel(P.length)}</small></a>`;
@@ -490,7 +487,7 @@
       $('#faq-list').innerHTML = G.faq.map(([q, a], i) => `<details ${i === 0 ? 'open' : ''}><summary>${q}</summary><p>${a}</p></details>`).join('');
       $('#steps').innerHTML = G.categories
         .map((c) => `<div class="step"><span class="step__no">${c.no} · ${c.group}</span>
-          <h3>${c.name} ${dots(c.strength, 'dots--light')}</h3><p>${c.text}</p>
+          <h3>${c.name}</h3><p>${c.text}</p>
           <a href="shop.html?cat=${c.id}">تسوّق ${c.name} ←</a></div>`)
         .join('');
     },
@@ -511,7 +508,6 @@
         if (term) list = list.filter((p) => (p.name + p.note + catById(p.cat).name).includes(term));
         if (sort === 'asc') list.sort((a, b) => minPrice(a) - minPrice(b));
         if (sort === 'desc') list.sort((a, b) => minPrice(b) - minPrice(a));
-        if (sort === 'strength') list.sort((a, b) => b.strength - a.strength);
         const c = catById(cat);
         $('#shop-title').textContent = onlyWish ? 'المفضلة' : term ? `نتائج البحث: ${term}` : c ? c.name : 'كل المنتجات';
         $('#shop-lead').textContent = c ? c.text : 'تشكيلة مختارة من أجود أنواع البن والقهوة: القهوة السعودية بأنواعها، والتركية، وقهوة اللوز الحجازية.';
@@ -544,7 +540,6 @@
           <h1>${p.name}</h1>
           <div class="label-card">
             <span><b>النوع</b>${c.name}</span>
-            <span class="strength"><b>قوة النكهة</b>${dots(p.strength, 'dots--lg')}</span>
             <span><b>المذاق</b>${p.note}</span>
           </div>
           <div class="pdp__price" id="price"><span data-now>${priceHTML(p)}</span><small>شامل الضريبة</small>${p.discount ? `<span class="save">وفّر ${p.discount}%</span>` : ''}</div>
@@ -696,7 +691,7 @@
       let body = pg.body;
       if (key === 'guide')
         body = G.categories
-          .map((c) => `<div class="guide-item"><span class="no">${c.no}</span><div><h2>${c.group === 'قهوة سعودية' ? 'القهوة السعودية – ' : ''}${c.name}</h2><span class="strength">قوة النكهة ${dots(c.strength)}</span><p>${c.text}</p><a class="link-arrow" href="shop.html?cat=${c.id}">تسوّق الآن ${ic.arrow}</a></div></div>`)
+          .map((c) => `<div class="guide-item"><span class="no">${c.no}</span><div><h2>${c.group === 'قهوة سعودية' ? 'القهوة السعودية – ' : ''}${c.name}</h2><p>${c.text}</p><a class="link-arrow" href="shop.html?cat=${c.id}">تسوّق الآن ${ic.arrow}</a></div></div>`)
           .join('');
       if (key === 'faq') body = `<div class="acc">${G.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
       $('#info-body').innerHTML =

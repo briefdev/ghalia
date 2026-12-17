@@ -622,7 +622,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 @keyframes bump { 40% { transform: scale(1.35); } }
 
 /* ---------- footer ---------- */
-.footer { background: var(--green-ink); color: var(--sand); padding-block: var(--s-8) var(--s-5); position: relative; overflow: hidden; }
+.footer { background: var(--berry); color: var(--sand); padding-block: var(--s-8) var(--s-5); position: relative; overflow: hidden; }
 .footer a:hover { color: var(--paper); }
 .footer__grid { display: grid; gap: var(--s-7); }
 .footer__brand img { width: 130px; margin-block-end: var(--s-4); }
